@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — HabitFlow</title>
+  <link rel="icon" type="image/png" href="logo.png?v=2">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar db-navbar navbar-glass">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo.png" alt="HabitFlow Logo" style="width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"> HabitFlow
+    </a>
+    <div class="nav-links">
+      <a href="index.html"     class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="habits.html"    class="nav-link">Habits</a>
+      <a href="progress.html"  class="nav-link">Progress</a>
+      <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="navbar-actions">
+      <button class="navbar-hamburger" id="navbar-hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="profile.html" class="db-user-chip profile-link" id="user-chip" title="Go to Profile">
+        <img class="db-user-avatar" id="nav-user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="Profile" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23666\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>'">
+        <span class="user-email" id="user-email"></span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ── PAGE BODY ── -->
+  <div class="db-page">
+    <div class="db-page-grid"></div>
+    
+    <div class="db-container">
+
+      <!-- ══ HERO BANNER ══ -->
+      <section class="db-hero">
+        <div class="db-blob db-blob-1"></div>
+        <div class="db-blob db-blob-2"></div>
+
+        <div class="db-hero-left">
+          <span class="db-hero-pill">✨ Daily Momentum</span>
+          <h1 class="db-hero-title" id="welcome-msg">Ready for another win?</h1>
+          <p class="db-hero-sub">Success is the sum of small efforts, repeated day in and day out. Let's make today count.</p>
+          <div class="db-hero-btns">
+            <a href="habits.html" class="btn btn-primary btn-lg">✅ Complete Habits</a>
+            <a href="progress.html" class="btn btn-glass btn-lg">📊 View Analytics</a>
+          </div>
+        </div>
+
+        <div class="db-hero-right">
+          <img src="streak_illustration.png" alt="Streak" class="db-hero-img" />
+        </div>
+      </section>
+
+      <!-- ══ STAT CARDS ══ -->
+      <div class="db-stats-grid">
+        <div class="db-stat db-stat-blue">
+          <div class="db-stat-icon-wrap">📋</div>
+          <div class="db-stat-body">
+            <div class="db-stat-num" id="stat-total">—</div>
+            <div class="db-stat-desc">Total Habits</div>
+          </div>
+        </div>
+
+        <div class="db-stat db-stat-orange">
+          <div class="db-stat-icon-wrap">🎯</div>
+          <div class="db-stat-body">
+            <div class="db-stat-num" id="stat-completed">—</div>
+            <div class="db-stat-desc">Done Today</div>
+          </div>
+        </div>
+
+        <div class="db-stat db-stat-fire">
+          <div class="db-stat-icon-wrap">🔥</div>
+          <div class="db-stat-body">
+            <div class="db-stat-num" id="stat-streak">—</div>
+            <div class="db-stat-desc">Current Streak</div>
+          </div>
+        </div>
+
+        <div class="db-stat db-stat-green">
+          <div class="db-stat-icon-wrap">📈</div>
+          <div class="db-stat-body">
+            <div class="db-stat-num" id="stat-rate">—%</div>
+            <div class="db-stat-desc">Success Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ MIDDLE ROW ══ -->
+      <!-- Middle Grid: Actions, Progress, and Leaderboard Preview -->
+      <div class="db-mid-grid">
+        
+        <!-- Quick Actions -->
+        <div class="db-card">
+          <div class="db-card-head">
+            <h3 class="db-card-title">Quick Actions</h3>
+          </div>
+          <div class="db-actions-list">
+            <a href="habits.html" class="db-action-row">
+              <div class="db-ar-icon">➕</div>
+              <div style="flex:1">
+                <div class="db-ar-title">Add New Habit</div>
+                <div class="db-ar-sub">Start a fresh journey</div>
+              </div>
+              <div class="db-ar-arrow">→</div>
+            </a>
+            <a href="progress.html" class="db-action-row">
+              <div class="db-ar-icon">📊</div>
+              <div style="flex:1">
+                <div class="db-ar-title">View Detailed Analytics</div>
+                <div class="db-ar-sub">Check your consistency</div>
+              </div>
+              <div class="db-ar-arrow">→</div>
+            </a>
+            <a href="leaderboard.html" class="db-action-row">
+              <div class="db-ar-icon">🏆</div>
+              <div style="flex:1">
+                <div class="db-ar-title">Global Leaderboard</div>
+                <div class="db-ar-sub">See how you rank globally</div>
+              </div>
+              <div class="db-ar-arrow">→</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Streak Ring -->
+        <div class="db-card" style="text-align: center;">
+          <div class="db-card-head">
+            <h3 class="db-card-title">Today's Momentum</h3>
+          </div>
+          <div class="db-ring-wrap">
+            <svg class="db-ring-svg" viewBox="0 0 120 120">
+              <circle class="db-ring-bg" cx="60" cy="60" r="50"></circle>
+              <circle class="db-ring-fill" id="progressRing" cx="60" cy="60" r="50" style="stroke-dasharray: 314; stroke-dashoffset: 314;"></circle>
+            </svg>
+            <div class="db-ring-inner">
+              <div class="db-ring-val" id="ringVal">0/0</div>
+              <div class="db-ring-label" id="todayPct">0%</div>
+            </div>
+          </div>
+          <p id="streakNote" style="font-size:0.85rem; color:var(--text-secondary); margin-top:16px;">
+            Complete your habits to fill the ring!
+          </p>
+        </div>
+
+        <!-- Leaderboard Preview -->
+        <div class="db-card">
+          <div class="db-card-head">
+            <h3 class="db-card-title">Top Champions 🥇</h3>
+            <a href="leaderboard.html" style="font-size:0.8rem; font-weight:700; color:var(--accent); text-decoration:none;">View All</a>
+          </div>
+          <div id="db-leaderboard-list" class="db-actions-list">
+            <div style="text-align:center; padding:20px; color:var(--text-muted); font-size:0.9rem;">
+              Loading leaderboard...
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ WEEKLY HEATMAP ══ -->
+      <div class="db-card">
+        <div class="db-card-head">
+          <h2 class="db-card-title">📅 Activity Heatmap</h2>
+          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">LAST 7 DAYS</span>
+        </div>
+        <div class="db-heatmap-grid" id="dash-heatmap">
+          <!-- Days rendered here -->
+          <div class="db-hm-day">
+            <div class="db-hm-bar hm-full" style="height:80%"></div>
+            <div class="db-hm-label">Mon</div>
+          </div>
+          <div class="db-hm-day">
+            <div class="db-hm-bar hm-full" style="height:100%"></div>
+            <div class="db-hm-label">Tue</div>
+          </div>
+          <div class="db-hm-day">
+            <div class="db-hm-bar hm-full" style="height:90%"></div>
+            <div class="db-hm-label">Wed</div>
+          </div>
+          <div class="db-hm-day">
+            <div class="db-hm-bar hm-partial" style="height:50%"></div>
+            <div class="db-hm-label">Thu</div>
+          </div>
+          <div class="db-hm-day">
+            <div class="db-hm-bar hm-full" style="height:100%"></div>
+            <div class="db-hm-label">Fri</div>
+          </div>
+          <div class="db-hm-day">
+            <div class="db-hm-bar hm-miss" style="height:10%"></div>
+            <div class="db-hm-label">Sat</div>
+          </div>
+          <div class="db-hm-day">
+            <div class="db-hm-bar hm-today" style="height:60%" id="todayBar"></div>
+            <div class="db-hm-label">Today</div>
+          </div>
+        </div>
+        <div class="db-heatmap-legend" style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border); display:flex; gap:20px; font-size:0.8rem; color:var(--text-muted); font-weight:600;">
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:#10B981;"></span>Complete</div>
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:#F59E0B;"></span>Partial</div>
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:var(--bg-subtle); border:1px dashed var(--border);"></span>Missed</div>
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:var(--accent);"></span>Today</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer style="text-align: center; padding: 24px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: auto; z-index: 10; position: relative;">
+    All rights reserved. Made by <a href="https://www.linkedin.com/in/devanshmittal07/" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 600;">Devansh Mittal</a>.
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="dashboard.js"></script>
+  <script type="module">
+    import { initTheme, toggleTheme, initNavbar } from './theme.js';
+    initNavbar();
+    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard — HabitFlow</title>
+  <link rel="icon" type="image/png" href="logo.png?v=2">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="dashboard.css" />
+  <style>
+    .lb-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .lb-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .lb-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .lb-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lb-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+    .lb-row {
+      background: var(--bg-subtle);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .lb-row:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .lb-cell {
+      padding: 16px 24px;
+    }
+    .lb-rank {
+      width: 60px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+    .lb-rank-1 { color: #FFD700; font-size: 1.5rem; }
+    .lb-rank-2 { color: #C0C0C0; font-size: 1.3rem; }
+    .lb-rank-3 { color: #CD7F32; font-size: 1.2rem; }
+    
+    .lb-user {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .lb-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--border);
+    }
+    .lb-name {
+      font-weight: 600;
+    }
+    .lb-streak {
+      text-align: right;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .lb-loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar db-navbar navbar-glass">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo.png" alt="HabitFlow Logo" style="width: 44px; height: 44px; border-radius: 12px;"> HabitFlow
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="habits.html"    class="nav-link">Habits</a>
+      <a href="progress.html"  class="nav-link">Progress</a>
+      <a href="leaderboard.html" class="nav-link active">Leaderboard</a>
+    </div>
+    <div class="navbar-actions">
+      <button class="navbar-hamburger" id="navbar-hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="lb-container">
+    <div class="lb-card">
+      <div class="lb-header">
+        <div class="lb-title">Global Wall of Fame</div>
+        <p style="color:var(--text-muted)">Top achievers building consistent lives</p>
+      </div>
+
+      <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table class="lb-table">
+          <tbody id="leaderboard-body">
+            <tr class="lb-loading">
+              <td colspan="3">Loading champions...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="leaderboard.js"></script>
+  <script type="module">
+    import { initTheme, toggleTheme, initNavbar } from './theme.js';
+    initNavbar();
+    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>

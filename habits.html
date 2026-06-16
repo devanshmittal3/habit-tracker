@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Habits — HabitFlow</title>
+  <link rel="icon" type="image/png" href="logo.png?v=2">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-glass">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo.png" alt="HabitFlow Logo" style="width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"> HabitFlow
+    </a>
+    <div class="nav-links">
+      <a href="index.html"     class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="habits.html"    class="nav-link active">Habits</a>
+      <a href="progress.html"  class="nav-link">Progress</a>
+      <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="navbar-actions">
+      <button class="navbar-hamburger" id="navbar-hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="profile.html" class="db-user-chip profile-link" id="user-chip" title="Go to Profile">
+        <img class="db-user-avatar" id="nav-user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="Profile" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23666\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>'">
+        <span class="user-email" id="user-email"></span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>My Habits</h1>
+        <p>Add, track, and manage your daily habits.</p>
+      </div>
+
+      <!-- Add Habit Form -->
+      <div class="card" style="margin-bottom:32px; border-radius:24px;">
+        <div class="card-header" style="border:none; margin-bottom:12px;">
+          <span class="card-title" style="font-size:1.1rem;">✨ Start a New Habit</span>
+        </div>
+        <form id="add-habit-form" class="habit-add-form" novalidate style="display:flex; gap:16px; align-items:center;">
+          <input
+            type="text"
+            class="form-input"
+            id="habit-name-input"
+            placeholder="What's your next goal? (e.g. Read 20 pages, 30min Run)"
+            maxlength="100"
+            autocomplete="off"
+            style="flex:1; padding:14px 20px; border-radius:14px; font-size:1rem;"
+          />
+          <button type="submit" class="btn btn-primary btn-lg">Add Habit</button>
+          <button type="button" id="ai-suggest-btn" class="btn btn-glass btn-lg" title="Get AI habit suggestions">✨ AI Suggest</button>
+        </form>
+      </div>
+
+      <!-- Habits List -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Today's Habits</span>
+          <span class="badge badge-orange" id="habits-count">Loading…</span>
+        </div>
+
+        <!-- Habit Items -->
+        <div id="habits-list" class="habits-list"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" style="display:none;">
+          <div class="empty-icon">📭</div>
+          <h3>No habits yet</h3>
+          <p>Add your first habit above to start building your streak!</p>
+        </div>
+      </div>
+
+      <!-- Streak Guide -->
+      <div class="card" style="margin-top:20px;">
+        <div class="card-header">
+          <span class="card-title">🔥 How Streaks Work</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+          <div style="padding:12px;background:var(--bg-subtle);border-radius:var(--radius-sm);">
+            <div style="font-weight:700;margin-bottom:4px;font-family:var(--font-display);">Complete Today ✅</div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">Mark a habit done today to start or continue your streak.</p>
+          </div>
+          <div style="padding:12px;background:var(--bg-subtle);border-radius:var(--radius-sm);">
+            <div style="font-weight:700;margin-bottom:4px;font-family:var(--font-display);">Complete Tomorrow 🔥</div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">Complete again the next day to increment streak by 1.</p>
+          </div>
+          <div style="padding:12px;background:var(--accent-light);border-radius:var(--radius-sm);">
+            <div style="font-weight:700;margin-bottom:4px;font-family:var(--font-display);color:var(--accent);">Miss a Day ❌</div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">Streak resets to 1. Don't break the chain!</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer style="text-align: center; padding: 24px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: auto; z-index: 10; position: relative;">
+    All rights reserved. Made by <a href="https://www.linkedin.com/in/devanshmittal07/" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 600;">Devansh Mittal</a>.
+  </footer>
+
+  <!-- AI Suggest Modal -->
+  <div class="modal-overlay" id="ai-modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">✨ AI Habit Architect</div>
+        <button class="modal-close" id="ai-modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
+          Tell me your goal, and I'll design a personalized routine for you.
+        </p>
+        <div class="form-group">
+          <label for="ai-goal-input" style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem;">What's your goal?</label>
+          <input type="text" id="ai-goal-input" placeholder="e.g. Get fit, Learn Python, Better sleep..." autocomplete="off">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="ai-modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="ai-modal-confirm">Build My Routine 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import './habits.js';
+    import { initTheme, toggleTheme, initNavbar } from './theme.js';
+    initNavbar();
+    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>

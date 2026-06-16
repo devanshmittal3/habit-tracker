@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitFlow — Build Better Habits</title>
+  <link rel="icon" type="image/png" href="logo.png?v=2">
+  <meta name="description" content="Track your daily habits, maintain streaks, and visualize your progress over time. Free and open source habit tracker." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-glass">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo.png" alt="HabitFlow Logo" style="width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"> HabitFlow
+    </a>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="lp-hero">
+    <!-- Gradient orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="lp-hero-content">
+      <div class="hero-badge">✨ Join 2,400+ members building better lives</div>
+      <h1>Master your <span class="gradient-text">habits</span>,<br/>unlock your potential</h1>
+      <p class="hero-sub">
+        The most beautiful way to track your daily routines, maintain streaks, and visualize your evolution. Free and open source forever.
+      </p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-xl pulse-btn">
+          Start Your Journey Free <span class="btn-arrow">→</span>
+        </a>
+        <a href="login.html" class="btn btn-glass btn-xl">Sign In</a>
+      </div>
+
+      <!-- Social proof ticker -->
+      <div class="social-proof">
+        <div class="proof-avatars">
+          <div class="proof-avatar" style="background:linear-gradient(135deg,#6366F1,#4F46E5)">JD</div>
+          <div class="proof-avatar" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED)">AS</div>
+          <div class="proof-avatar" style="background:linear-gradient(135deg,#EC4899,#DB2777)">MK</div>
+          <div class="proof-avatar" style="background:linear-gradient(135deg,#10B981,#059669)">RL</div>
+        </div>
+        <span class="proof-text">Loved by <strong>2,400+</strong> achievers worldwide</span>
+      </div>
+    </div>
+
+    <!-- Hero illustration -->
+    <div class="lp-hero-visual">
+      <div class="hero-img-frame">
+        <img src="hero_illustration.png" alt="HabitFlow Dashboard" class="hero-img" />
+        <!-- Floating stat cards -->
+        <div class="float-card float-card-1">
+          <span class="float-card-icon">🔥</span>
+          <div>
+            <div class="float-card-val">47</div>
+            <div class="float-card-label">Day Streak</div>
+          </div>
+        </div>
+        <div class="float-card float-card-2">
+          <span class="float-card-icon">📊</span>
+          <div>
+            <div class="float-card-val">94%</div>
+            <div class="float-card-label">Consistency</div>
+          </div>
+        </div>
+        <div class="float-card float-card-3">
+          <span class="float-card-icon">⚡</span>
+          <div>
+            <div class="float-card-val">12</div>
+            <div class="float-card-label">Active Habits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-bar-inner">
+      <div class="stat-item">
+        <span class="stat-num">2.4k+</span>
+        <span class="stat-desc">Active Users</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">180k+</span>
+        <span class="stat-desc">Check-ins</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <span class="stat-desc">Satisfaction</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">Open</span>
+        <span class="stat-desc">Source Code</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="lp-features">
+    <div class="lp-section-label">Features</div>
+    <h2 class="lp-section-title">Designed for <span class="gradient-text">consistency</span></h2>
+    <p class="lp-section-sub">We've removed all the friction so you can focus on what actually matters: your progress.</p>
+
+    <div class="features-grid-new">
+      <div class="feature-card-new fc-accent-purple">
+        <div class="fc-icon-wrap">📋</div>
+        <h3>Seamless Tracking</h3>
+        <p>Log your habits in seconds. Our minimal interface keeps you focused on your daily goals.</p>
+        <div class="fc-glow"></div>
+      </div>
+      <div class="feature-card-new fc-accent-orange">
+        <div class="fc-icon-wrap">🔥</div>
+        <h3>Momentum Builder</h3>
+        <p>Visual streaks help you stay committed. Don't break the chain and watch your habits stick.</p>
+        <div class="fc-glow"></div>
+      </div>
+      <div class="feature-card-new fc-accent-green">
+        <div class="fc-icon-wrap">📊</div>
+        <h3>Deep Insights</h3>
+        <p>Advanced analytics and charts to help you understand your patterns and optimize your life.</p>
+        <div class="fc-glow"></div>
+      </div>
+      <div class="feature-card-new fc-accent-blue">
+        <div class="fc-icon-wrap">🌙</div>
+        <h3>Adaptive Theme</h3>
+        <p>Beautiful dark and light modes that adapt to your environment and reduce eye strain.</p>
+        <div class="fc-glow"></div>
+      </div>
+      <div class="feature-card-new fc-accent-red">
+        <div class="fc-icon-wrap">🔒</div>
+        <h3>Privacy First</h3>
+        <p>Your data is encrypted and secure. We never sell your data — it's yours and yours alone.</p>
+        <div class="fc-glow"></div>
+      </div>
+      <div class="feature-card-new fc-accent-teal">
+        <div class="fc-icon-wrap">🏆</div>
+        <h3>Social Pressure</h3>
+        <p>Join the global leaderboard and compete with friends. Seeing others succeed is the best way to kill laziness.</p>
+        <div class="fc-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="lp-how">
+    <div class="lp-section-label">Process</div>
+    <h2 class="lp-section-title">How HabitFlow <span class="gradient-text">works</span></h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">01</div>
+        <h3>Define Your Vision</h3>
+        <p>Start by adding the habits that align with the person you want to become.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">02</div>
+        <h3>Execute Daily</h3>
+        <p>Check off your habits as you complete them. Consistency is the secret sauce.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">03</div>
+        <h3>Visualize Growth</h3>
+        <p>Review your progress reports and celebrate how far you've come.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="lp-cta">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+    <div class="cta-inner">
+      <div class="cta-badge">🚀 Ready to start?</div>
+      <h2>Become the best version<br/><span class="gradient-text">of yourself</span></h2>
+      <p>Join thousands of users who have transformed their lives with HabitFlow. It's free, forever.</p>
+      <a href="register.html" class="btn btn-primary btn-xl pulse-btn">
+        Create Your Free Account
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <div class="lp-footer-inner">
+      <div class="navbar-brand" style="justify-content: center; margin-bottom: 8px;">
+        <img src="logo.png" alt="HabitFlow Logo" style="width: 36px; height: 36px; border-radius: 10px;"> HabitFlow
+      </div>
+      <p style="color:var(--text-muted);font-size:0.9rem">
+        All rights reserved. Made by <a href="https://www.linkedin.com/in/devanshmittal07/" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:600;">Devansh Mittal</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initTheme, toggleTheme, initNavbar } from './theme.js';
+    initTheme();
+    initNavbar();
+    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>

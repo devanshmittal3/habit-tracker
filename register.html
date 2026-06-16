@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — HabitFlow</title>
+  <link rel="icon" type="image/png" href="logo.png?v=2">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <!-- Background effects -->
+    <div class="orb orb-1" style="top:-10%; left:-10%; width:40vw; height:40vw; opacity:0.15;"></div>
+    <div class="orb orb-2" style="bottom:-10%; right:-10%; width:50vw; height:50vw; opacity:0.15;"></div>
+
+    <div style="position:fixed;top:20px;right:20px;z-index:100;">
+      <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+    </div>
+
+    <div class="auth-card" style="box-shadow:var(--shadow-xl); border:1px solid var(--border); border-radius:32px;">
+      <div class="auth-logo">
+        <img src="logo.png" alt="HabitFlow Logo" style="width: 96px; height: 96px; border-radius: 24px; margin-bottom: 20px; box-shadow: var(--shadow-lg);">
+        <div class="auth-logo-mark" style="font-size:2.4rem; font-weight:800; letter-spacing:-0.04em;">Habit<span style="color:var(--accent);">Flow</span></div>
+      </div>
+
+      <h2 class="auth-title" style="font-size:1.8rem; font-weight:800; margin-top:12px;">Create Account</h2>
+      <p class="auth-subtitle" style="font-size:1rem; color:var(--text-secondary); margin-bottom:32px;">Start building a better you today 🎯</p>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input
+            class="form-input"
+            type="email"
+            id="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+          <div class="form-error" id="email-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            placeholder="At least 6 characters"
+            autocomplete="new-password"
+            required
+          />
+          <div class="form-error" id="password-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirm-password">Confirm Password</label>
+          <input
+            class="form-input"
+            type="password"
+            id="confirm-password"
+            placeholder="Repeat your password"
+            autocomplete="new-password"
+            required
+          />
+          <div class="form-error" id="confirm-password-error"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;" id="submit-btn">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Log in →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align: center; padding: 24px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: auto; z-index: 10; position: relative;">
+    All rights reserved. Made by <a href="https://www.linkedin.com/in/devanshmittal07/" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 600;">Devansh Mittal</a>.
+  </footer>
+
+  <script type="module">
+    import { registerUser, redirectIfLoggedIn } from './auth.js';
+    import { initTheme, toggleTheme } from './theme.js';
+    import { showFieldError, clearFormErrors } from './utils.js';
+
+    // redirectIfLoggedIn();
+    initTheme();
+    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+
+    const form = document.getElementById('register-form');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearFormErrors(form);
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm-password').value;
+
+      // Validate
+      let valid = true;
+      if (!email) { showFieldError('email', 'Email is required.'); valid = false; }
+      else if (!/\S+@\S+\.\S+/.test(email)) { showFieldError('email', 'Enter a valid email address.'); valid = false; }
+
+      if (!password) { showFieldError('password', 'Password is required.'); valid = false; }
+      else if (password.length < 6) { showFieldError('password', 'Password must be at least 6 characters.'); valid = false; }
+
+      if (!confirm) { showFieldError('confirm-password', 'Please confirm your password.'); valid = false; }
+      else if (password !== confirm) { showFieldError('confirm-password', 'Passwords do not match.'); valid = false; }
+
+      if (!valid) return;
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating account…';
+
+      try {
+        await registerUser(email, password);
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — HabitFlow</title>
+  <link rel="icon" type="image/png" href="logo.png?v=2">
+  <link rel="stylesheet" href="style.css?v=1.1" />
+  <link rel="stylesheet" href="dashboard.css?v=1.1" />
+  <style>
+    .profile-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .profile-avatar-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--bg-sec);
+      border: 3px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .profile-avatar-wrap:-webkit-any-link {
+      cursor: pointer;
+    }
+
+    .profile-avatar-wrap:hover {
+      border-color: #E8622A;
+      transform: scale(1.05);
+    }
+
+    .profile-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-upload-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .profile-avatar-wrap:hover .avatar-upload-overlay {
+      opacity: 1;
+    }
+
+    .profile-info {
+      text-align: left;
+    }
+
+    .profile-group {
+      margin-bottom: 24px;
+    }
+
+    .profile-label {
+      font-size: 0.85rem;
+      color: var(--text-sec);
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .profile-value {
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: monospace;
+    }
+
+    .logout-wrap {
+      margin-top: 40px;
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Loading spinner for upload */
+    .upload-spinner {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .upload-spinner.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .spinner-ring {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-glass">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo.png" alt="HabitFlow Logo" style="width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"> HabitFlow
+    </a>
+    <div class="nav-links">
+      <a href="index.html"     class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="habits.html"    class="nav-link">Habits</a>
+      <a href="progress.html"  class="nav-link">Progress</a>
+      <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="navbar-actions">
+      <button class="navbar-hamburger" id="navbar-hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="profile.html" class="db-user-chip profile-link active" id="user-chip" title="Go to Profile">
+        <img class="db-user-avatar" id="nav-user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="Profile" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23666\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>'">
+        <span class="user-email" id="user-email"></span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ── PAGE BODY ── -->
+  <div class="db-page">
+    <div class="db-page-grid"></div>
+    <div class="profile-container">
+      <div class="db-card">
+        <div class="profile-header">
+
+          <label class="profile-avatar-wrap" title="Change Profile Picture">
+            <img id="main-profile-img" src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="User Profile"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23666\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>'">
+            <div class="avatar-upload-overlay">Update</div>
+            <div class="upload-spinner" id="upload-spinner">
+              <div class="spinner-ring"></div>
+            </div>
+            <input type="file" id="avatar-input" accept="image/png, image/jpeg, image/webp" style="display:none;" />
+          </label>
+          <h2 id="profile-name">Loading...</h2>
+        </div>
+
+        <div class="profile-info">
+          <div class="profile-group">
+            <span class="profile-label">Full Name</span>
+            <div style="display:flex; gap:10px;">
+              <input type="text" id="name-input" class="form-input" placeholder="Your display name..."
+                style="flex:1;" />
+              <button class="btn btn-primary" id="update-name-btn">Update</button>
+            </div>
+          </div>
+
+          <div class="profile-group">
+            <span class="profile-label">Email Address</span>
+            <div class="profile-value" id="profile-email">...</div>
+          </div>
+
+          <div class="profile-group">
+            <span class="profile-label">Account ID</span>
+            <div class="profile-value" id="profile-uid" style="font-size:0.8rem;">...</div>
+          </div>
+
+          <div class="profile-group">
+            <span class="profile-label">Account Created</span>
+            <div class="profile-value" id="profile-created">...</div>
+          </div>
+
+          <!-- Developer Tools / Testing -->
+          <div class="profile-group" style="padding-top:20px; border-top:1px solid var(--border); margin-top:20px;">
+            <span class="profile-label">Developer Tools</span>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">Test your AI email notifications instantly.</p>
+            <button class="btn btn-glass" id="test-email-btn" style="width:100%; justify-content:center; gap:8px; display:flex; align-items:center;">
+              ✉️ Send Test AI Motivation
+            </button>
+          </div>
+          <!-- Notifications & Alerts -->
+          <div class="profile-group" style="padding-top:20px; border-top:1px solid var(--border); margin-top:20px;">
+            <span class="profile-label">🔔 Push Notifications</span>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">Get daily reminders and streak alerts on your phone.</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button class="btn btn-glass" id="enable-notifications-btn" style="width:100%; justify-content:center;">
+                Enable Notifications
+              </button>
+              <button class="btn btn-ghost" id="test-notification-btn" style="width:100%; justify-content:center; display:none;">
+                Send Test Alert
+              </button>
+            </div>
+            <p id="notif-status" style="margin-top:8px; font-size:0.75rem; text-align:center; color:var(--text-muted);"></p>
+          </div>
+        </div>
+
+        <div class="logout-wrap">
+          <button class="btn btn-danger" style="width:100%; background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important; color: #FFFFFF !important; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4) !important;" id="logout-btn">Log out of HabitFlow</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align: center; padding: 32px; color: var(--text-secondary); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: auto; z-index: 10; position: relative; background: var(--bg-card);">
+    All rights reserved. &copy; 2026 HabitFlow. Made by <a href="https://www.linkedin.com/in/devanshmittal07/" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 700;">Devansh Mittal</a>.
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="profile.js"></script>
+  <script type="module">
+    import { initTheme, toggleTheme, initNavbar } from './theme.js';
+    initNavbar();
+    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  </script>
+</body>
+
+</html>
